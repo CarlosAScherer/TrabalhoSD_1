@@ -27,11 +27,8 @@ def startRpcServer():
 
 
 def callRpc(address, port, method, *args):
-	client = ServerProxy('http://{}:{}/'.format(address, port), allow_none=True)
-	try:
+	with ServerProxy('http://{}:{}/'.format(address, port), allow_none=True) as client:
 		return getattr(client, method)(*args)
-	finally:
-		client.close()
 
 
 def mainLoop():
