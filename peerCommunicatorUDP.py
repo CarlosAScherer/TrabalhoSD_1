@@ -34,27 +34,21 @@ def get_public_ip():
 def registerWithGroupManager():
   ipAddr = get_public_ip()
   print('Connecting to group manager: ', (GROUPMNGR_ADDR, GROUPMNGR_RPC_PORT))
-  client = ServerProxy(
+  with ServerProxy(
     'http://{}:{}/'.format(GROUPMNGR_ADDR, GROUPMNGR_RPC_PORT), allow_none=True
-  )
-  try:
+  ) as client:
     print('Registering with group manager: ', ipAddr, PEER_UDP_PORT)
     client.register_peer(ipAddr, PEER_UDP_PORT)
-  finally:
-    client.close()
 
 def getListOfPeers():
   print('Connecting to group manager: ', (GROUPMNGR_ADDR, GROUPMNGR_RPC_PORT))
-  client = ServerProxy(
+  with ServerProxy(
     'http://{}:{}/'.format(GROUPMNGR_ADDR, GROUPMNGR_RPC_PORT), allow_none=True
-  )
-  try:
+  ) as client:
     print('Getting list of peers from group manager')
     peers = client.get_peers()
     print('Got list of peers: ', peers)
     return peers
-  finally:
-    client.close()
 
 class MsgHandler(threading.Thread):
   def __init__(self, sock):
@@ -120,13 +114,10 @@ class MsgHandler(threading.Thread):
     
     # Send the list of messages to the comparison server over RPC.
     print('Sending the list of messages to the server for comparison...')
-    client = ServerProxy(
+    with ServerProxy(
       'http://{}:{}/'.format(SERVER_ADDR, COMPARISON_RPC_PORT), allow_none=True
-    )
-    try:
+    ) as client:
       client.report_log(myself, logList)
-    finally:
-      client.close()
     
     exit(0)
 
