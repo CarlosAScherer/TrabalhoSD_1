@@ -1,6 +1,11 @@
 # MPComm - Multiparty Communication
 Very simple demo of multicast communication without coordination. The intent is to demonstrate how things can go wrong as we scale a distributed system (in this case, scaling in the geographical dimension) without taking appropriate measures to coordinate the behavior of its components. Later, this example will serve as the basis to implement coordination protocols, notably for message ordering, as part of course assignments.
 
+## Grupo
+Nome: Carlos André Scherer 
+Matrícula: 202301429
+Email: carlos.scherer@discente.ufg.br
+
 ## Overall structure
 A set of **peer processes** is established and each process multicasts a sequence of messages to all the others at random intervals. Messages are stamped with the ID of the sending process and a local sequence number defined by the sending process. Each peer retransmits a message until every peer acknowledges it, and receivers buffer out-of-order packets so each sender's messages are delivered in FIFO order. Messages from different senders are not globally ordered.
 
